@@ -1,5 +1,6 @@
 import React, { useState } from 'react'
 import { Link } from 'react-router-dom';
+import API_BASE from '../../config';
 
 function Registeruser() {
 
@@ -20,7 +21,7 @@ function Registeruser() {
   function Collectdata(e) {
     e.preventDefault();
     const userData = { name, email, password };
-    fetch("http://localhost:8000/user/register", {
+    fetch(`${API_BASE}/user/register`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(userData),

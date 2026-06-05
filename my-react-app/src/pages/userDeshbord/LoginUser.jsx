@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import API_BASE from "../../config";
 import logo from "../../assets/Hello_Doctor_logo.png";
 
 const LoginUser = () => {
@@ -14,7 +15,7 @@ const LoginUser = () => {
     setLoading(true);
 
     try {
-      const res = await fetch("http://localhost:8000/user/login", {
+      const res = await fetch(`${API_BASE}/user/login`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

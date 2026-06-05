@@ -1,6 +1,7 @@
 import React from 'react'
 import { useState } from 'react'
 import { Link } from 'react-router-dom';
+import API_BASE from '../../config';
 
 function RegisterDoctor() {
     const [name, Setname] = useState("");
@@ -41,7 +42,7 @@ function RegisterDoctor() {
         formData.append("image", image);  // added
         formData.append("cv", cv);         // added
 
-        fetch("http://localhost:8000/doctor/register", {
+        fetch(`${API_BASE}/doctor/register`, {
             method: "POST",
             // no Content-Type header — browser sets it automatically for FormData
             body: formData,

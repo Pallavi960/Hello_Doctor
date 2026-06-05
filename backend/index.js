@@ -1,3 +1,4 @@
+require("dotenv").config();
 const express =require("express");
 const doctorRoute=require("./routes/doctor");
 const {connectMongoDB}=require("./connection");
@@ -15,8 +16,19 @@ const app=express();
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
+const allowedOrigins = [
+    "http://localhost:5173",
+    process.env.FRONTEND_URL,
+].filter(Boolean);
+
 app.use(cors({
-    origin: "http://localhost:5173", // ⚠️ change to your frontend URL
+    origin: (origin, callback) => {
+        if (!origin || allowedOrigins.includes(origin)) {
+            callback(null, true);
+        } else {
+            callback(new Error("Not allowed by CORS"));
+        }
+    },
     credentials: true
 }));
 
@@ -30,13 +42,13 @@ app.use("/admin",adminRoute);
 app.use("/uploads", express.static("uploads"));
 
 
-connectMongoDB("mongodb://localhost:27017/helloDoctor").then(() => {
+connectMongoDB(process.env.MONGO_URI || "mongodb://localhost:27017/helloDoctor").then(() => {
     console.log("connected");
 }).catch((err) => {
     console.log("error to connect");
 });
 
-let port=8000;
+const port = process.env.PORT || 8000;
 app.listen(port,()=>
 {
     console.log(`server is running on the ${port}`);
