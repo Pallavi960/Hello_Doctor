@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import API_BASE from "../../config";
 
 const LoginUser = () => {
   const navigate = useNavigate();
@@ -13,7 +14,7 @@ const LoginUser = () => {
     setLoading(true);
 
     try {
-      const res = await fetch("http://localhost:8000/admin/login", {
+      const res = await fetch(`${API_BASE}/admin/login`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         credentials: "include",

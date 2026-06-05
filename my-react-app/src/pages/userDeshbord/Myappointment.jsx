@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import API_BASE from "../../config";
 import logo from "../../assets/Hello_Doctor_logo.png";
 import { FaUserCircle } from "react-icons/fa";
 
@@ -15,7 +16,7 @@ const Myappointment = () => {
     try {
       setLoading(true);
 
-      const data = await fetch("http://localhost:8000/user/user-appointment", {
+      const data = await fetch(`${API_BASE}/user/user-appointment`, {
         method: "GET",
         credentials: "include",
       });
@@ -40,7 +41,7 @@ const Myappointment = () => {
             console.log("doctor id is:", item.doctorId);
 
             const doctorData = await fetch(
-              `http://localhost:8000/user/getDoctorByid/${item.doctorId}`,
+              `${API_BASE}/user/getDoctorByid/${item.doctorId}`,
               { method: "GET", credentials: "include" }
             );
 
@@ -72,7 +73,7 @@ const Myappointment = () => {
 
   async function handleLogout() {
     try {
-      const res = await fetch("http://localhost:8000/user/logout", {
+      const res = await fetch(`${API_BASE}/user/logout`, {
         method: "GET",
         credentials: "include",
       });

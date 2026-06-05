@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import API_BASE from "../../config";
 import logo from "../../assets/Hello_Doctor_logo.png";
 import { FaUserCircle } from "react-icons/fa";
 const SerchDoctor = () => {
@@ -12,12 +13,12 @@ const SerchDoctor = () => {
     const [msg, setMessage] = useState("");
 
     function getImageUrl(imagePath) {
-        return "http://localhost:8000/" + imagePath.replace(/\\/g, "/");
+        return `${API_BASE}/` + imagePath.replace(/\\/g, "/");
     }
 
     async function getAllDoctors() {
         try {
-            const data = await fetch("http://localhost:8000/user/all-doctors", {
+            const data = await fetch(`${API_BASE}/user/all-doctors`, {
                 method: "GET",
                 credentials: "include"
             });
@@ -44,7 +45,7 @@ const SerchDoctor = () => {
 async function handleLogout() {
     try {
       const res = await fetch(
-        "http://localhost:8000/user/logout",
+        `${API_BASE}/user/logout`,
         { method: "GET", credentials: "include" }
       );
       const data = await res.json();

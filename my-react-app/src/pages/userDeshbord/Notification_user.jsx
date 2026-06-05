@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { FaBell, FaUserCircle } from "react-icons/fa";
+import API_BASE from "../../config";
 import logo from "../../assets/Hello_Doctor_logo.png";
 
 const Notification_user = () => {
@@ -18,7 +19,7 @@ const Notification_user = () => {
       setLoading(true);
 
       const res = await fetch(
-        "http://localhost:8000/user/notificationUser",
+        `${API_BASE}/user/notificationUser`,
         {
           credentials: "include",
         }
@@ -58,7 +59,7 @@ const Notification_user = () => {
 async function handleLogout() {
     try {
       const res = await fetch(
-        "http://localhost:8000/user/logout",
+        `${API_BASE}/user/logout`,
         { method: "GET", credentials: "include" }
       );
       const data = await res.json();

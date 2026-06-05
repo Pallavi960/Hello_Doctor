@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import AdminSidebar from "./AdminSidebar";
+import API_BASE from "../../config";
 
 const Allappointment = () => {
   const [appointments, setAppointments] = useState([]);
@@ -14,13 +15,13 @@ const Allappointment = () => {
       let url = "";
 
       if (type === "pending") {
-        url = "http://localhost:8000/admin/findPendingAppointments";
+        url = `${API_BASE}/admin/findPendingAppointments`;
       } else if (type === "approved") {
-        url = "http://localhost:8000/admin/findApprovedAppointments";
+        url = `${API_BASE}/admin/findApprovedAppointments`;
       } else if (type === "rejected") {
-        url = "http://localhost:8000/admin/findrejectAppointments";
+        url = `${API_BASE}/admin/findrejectAppointments`;
       } else if (type === "completed") {
-        url = "http://localhost:8000/admin/completed-appointment";
+        url = `${API_BASE}/admin/completed-appointment`;
       }
 
       const res = await fetch(url, {
@@ -41,7 +42,7 @@ const Allappointment = () => {
 
           try {
             const docRes = await fetch(
-              `http://localhost:8000/admin/getDoctorByid/${item.doctorId}`,
+              `${API_BASE}/admin/getDoctorByid/${item.doctorId}`,
               { credentials: "include" }
             );
 
@@ -79,19 +80,19 @@ const Allappointment = () => {
       let method = "POST";
 
       if (action === "approve") {
-        url = `http://localhost:8000/admin/accept/${id}`;
+        url = `${API_BASE}/admin/accept/${id}`;
       }
 
       if (action === "reject") {
-        url = `http://localhost:8000/admin/reject/${id}`;
+        url = `${API_BASE}/admin/reject/${id}`;
       }
 
       if (action === "complete") {
-        url = `http://localhost:8000/admin/complete/${id}`;
+        url = `${API_BASE}/admin/complete/${id}`;
       }
 
       if (action === "delete") {
-        url = `http://localhost:8000/admin/delete/${id}`;
+        url = `${API_BASE}/admin/delete/${id}`;
         method = "DELETE";
       }
 

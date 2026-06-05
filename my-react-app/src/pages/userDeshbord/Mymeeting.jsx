@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import API_BASE from "../../config";
 import {
   FaVideo,
   FaClock,
@@ -51,7 +52,7 @@ const MyMeeting = () => {
       setLoading(true);
 
       const res = await fetch(
-        "http://localhost:8000/user/user-appointment",
+        `${API_BASE}/user/user-appointment`,
         {
           method: "GET",
           credentials: "include",
@@ -106,7 +107,7 @@ const MyMeeting = () => {
     try {
 
       const res = await fetch(
-        "http://localhost:8000/user/logout",
+        `${API_BASE}/user/logout`,
         {
           method: "GET",
           credentials: "include",

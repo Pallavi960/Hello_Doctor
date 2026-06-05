@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Search, Eye, Trash2 } from "lucide-react";
 import AdminSidebar from "./AdminSidebar";
+import API_BASE from "../../config";
 
 const AllDoctors = () => {
   const [allDoctors, setAlldoctors] = useState([]);
@@ -13,17 +14,17 @@ const AllDoctors = () => {
   const navigate = useNavigate();
 
   function getImageUrl(imagePath) {
-    return "http://localhost:8000/" + imagePath.replace(/\\/g, "/");
+    return `${API_BASE}/` + imagePath.replace(/\\/g, "/");
   }
 
   function openCV(cvPath) {
-    const url = "http://localhost:8000/" + cvPath.replace(/\\/g, "/");
+    const url = `${API_BASE}/` + cvPath.replace(/\\/g, "/");
     window.open(url, "_blank");
   }
 
   async function collectData() {
     try {
-      const data = await fetch("http://localhost:8000/admin/getAlldoctors", {
+      const data = await fetch(`${API_BASE}/admin/getAlldoctors`, {
         credentials: "include",
       });
 
@@ -60,7 +61,7 @@ const AllDoctors = () => {
 
       // STEP 1 — GET ALL APPOINTMENTS
       const apptRes = await fetch(
-        "http://localhost:8000/admin/getAllappointments",
+        `${API_BASE}/admin/getAllappointments`,
         { credentials: "include" }
       );
 
@@ -86,7 +87,7 @@ const AllDoctors = () => {
         toReject.map(async (a) => {
           try {
             await fetch(
-              `http://localhost:8000/admin/reject/${a._id}`,
+              `${API_BASE}/admin/reject/${a._id}`,
               {
                 method: "POST",
                 credentials: "include",
@@ -101,7 +102,7 @@ const AllDoctors = () => {
 
       // STEP 4 — DELETE THE DOCTOR
       const deleteRes = await fetch(
-        `http://localhost:8000/admin/deleteDoctor/${doctorData._id}`,
+        `${API_BASE}/admin/deleteDoctor/${doctorData._id}`,
         {
           method: "DELETE",
           credentials: "include",

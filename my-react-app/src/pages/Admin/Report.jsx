@@ -1,5 +1,6 @@
 import React, { useEffect, useState, useRef } from "react";
 import AdminSidebar from "./AdminSidebar";
+import API_BASE from "../../config";
 import {
   PieChart,
   Pie,
@@ -47,7 +48,7 @@ const Report = () => {
       setLoading(true);
 
       const res = await fetch(
-        "http://localhost:8000/admin/getAllappointments",
+        `${API_BASE}/admin/getAllappointments`,
         { credentials: "include" }
       );
 
@@ -72,7 +73,7 @@ const Report = () => {
   async function fetchDoctors() {
     try {
       const res = await fetch(
-        "http://localhost:8000/admin/getAlldoctors",
+        `${API_BASE}/admin/getAlldoctors`,
         { credentials: "include" }
       );
 
@@ -105,7 +106,7 @@ const Report = () => {
 
       // FETCH ALL APPOINTMENTS AGAIN TO FILTER
       const res = await fetch(
-        "http://localhost:8000/admin/getAllappointments",
+        `${API_BASE}/admin/getAllappointments`,
         { credentials: "include" }
       );
 

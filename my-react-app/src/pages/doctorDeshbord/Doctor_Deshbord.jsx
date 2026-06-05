@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import API_BASE from "../../config";
 import Calendar from "react-calendar";
 import "react-calendar/dist/Calendar.css";
 import { FaUserCircle } from "react-icons/fa";
@@ -44,7 +45,7 @@ const Doctor_Dashboard = () => {
   // ================= CHECK ACCESS =================
   async function checkAccess() {
     try {
-      const info = await fetch(`http://localhost:8000/doctor/check`, {
+      const info = await fetch(`${API_BASE}/doctor/check`, {
         method: "GET",
         credentials: "include",
       });
@@ -69,7 +70,7 @@ const Doctor_Dashboard = () => {
   // ================= LOGOUT =================
   async function handleLogout() {
     try {
-      const info = await fetch("http://localhost:8000/doctor/logout", {
+      const info = await fetch(`${API_BASE}/doctor/logout`, {
         method: "GET",
         credentials: "include",
       });
@@ -85,7 +86,7 @@ const Doctor_Dashboard = () => {
   // ================= PENDING COUNT =================
   async function handlePendingCount() {
     try {
-      const info = await fetch(`http://localhost:8000/doctor/count-pending`, {
+      const info = await fetch(`${API_BASE}/doctor/count-pending`, {
         credentials: "include",
       });
       const data = await info.json();
@@ -98,7 +99,7 @@ const Doctor_Dashboard = () => {
   // ================= COMPLETE COUNT =================
   async function handleCompleteCount() {
     try {
-      const info = await fetch(`http://localhost:8000/doctor/count-complete`, {
+      const info = await fetch(`${API_BASE}/doctor/count-complete`, {
         credentials: "include",
       });
       const data = await info.json();
@@ -112,7 +113,7 @@ const Doctor_Dashboard = () => {
   async function approvedAppointments() {
     try {
       const info = await fetch(
-        `http://localhost:8000/doctor/doctorsApprovedAppointments`,
+        `${API_BASE}/doctor/doctorsApprovedAppointments`,
         { credentials: "include" }
       );
       const appointmentdata = await info.json();
@@ -133,7 +134,7 @@ const Doctor_Dashboard = () => {
   async function handleCompleteAppointment(id) {
     try {
       const info = await fetch(
-        `http://localhost:8000/doctor/complete/${id}`,
+        `${API_BASE}/doctor/complete/${id}`,
         {
           method: "PUT",
           credentials: "include",

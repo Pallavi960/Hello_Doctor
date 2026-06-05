@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import AdminSidebar from "./AdminSidebar";
+import API_BASE from "../../config";
 
 const Feedback = () => {
   const [feedbacks, setFeedbacks] = useState([]);
@@ -12,7 +13,7 @@ const Feedback = () => {
     try {
       setLoading(true);
 
-      const res = await fetch("http://localhost:8000/admin/get-feedback", {
+      const res = await fetch(`${API_BASE}/admin/get-feedback`, {
         credentials: "include",
       });
 
@@ -31,7 +32,7 @@ const Feedback = () => {
         data.data.map(async (item) => {
           try {
             const userRes = await fetch(
-              `http://localhost:8000/admin/getUserById/${item.userId}`,
+              `${API_BASE}/admin/getUserById/${item.userId}`,
               { credentials: "include" }
             );
 

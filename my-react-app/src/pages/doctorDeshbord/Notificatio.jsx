@@ -1,11 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import {
-  FaUserCircle,
-  FaBell,
-  FaClipboardList,
-  FaSignOutAlt,
-} from "react-icons/fa";
+import { FaUserCircle, FaBell, FaClipboardList, FaSignOutAlt } from "react-icons/fa";
+import API_BASE from "../../config";
 
 // ================= IMPORT LOGO =================
 import logo from "../../assets/Hello_Doctor_logo.png";
@@ -25,7 +21,7 @@ const Notification = () => {
     try {
 
       const res = await fetch(
-        "http://localhost:8000/doctor/logout",
+        `${API_BASE}/doctor/logout`,
         {
           method: "GET",
           credentials: "include",
@@ -54,7 +50,7 @@ const Notification = () => {
     try {
 
       const res = await fetch(
-        `http://localhost:8000/appointment/accept/${id}`,
+        `${API_BASE}/appointment/accept/${id}`,
         {
           method: "PUT",
           credentials: "include",
@@ -86,7 +82,7 @@ const Notification = () => {
     try {
 
       const res = await fetch(
-        `http://localhost:8000/appointment/reject/${id}`,
+        `${API_BASE}/appointment/reject/${id}`,
         {
           method: "PUT",
           credentials: "include",
@@ -118,7 +114,7 @@ const Notification = () => {
     try {
 
       const res = await fetch(
-        "http://localhost:8000/doctor/notificationDoctor",
+        `${API_BASE}/doctor/notificationDoctor`,
         {
           method: "GET",
           credentials: "include",
@@ -145,7 +141,7 @@ const Notification = () => {
               const appointId = item.appointmentId;
 
               const appointRes = await fetch(
-                `http://localhost:8000/appointment/getAppointmentByid/${appointId}`,
+                `${API_BASE}/appointment/getAppointmentByid/${appointId}`,
                 {
                   credentials: "include",
                 }

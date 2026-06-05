@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { FaUserCircle } from "react-icons/fa";
+import API_BASE from "../../config";
 import logo from "../../assets/Hello_Doctor_logo.png";
 
 const UserMyProfile = () => {
@@ -27,7 +28,7 @@ const UserMyProfile = () => {
       setLoading(true);
 
       const response = await fetch(
-        "http://localhost:8000/user/myprofile",
+        `${API_BASE}/user/myprofile`,
         {
           method: "GET",
           credentials: "include",
@@ -89,7 +90,7 @@ const UserMyProfile = () => {
     try {
 
       const response = await fetch(
-        "http://localhost:8000/user/update-user-profile",
+        `${API_BASE}/user/update-user-profile`,
         {
           method: "PUT",
 

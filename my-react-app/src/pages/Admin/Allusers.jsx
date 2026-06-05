@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Search, Trash2 } from "lucide-react";
 import AdminSidebar from "./AdminSidebar";
+import API_BASE from "../../config";
 
 const Allusers = () => {
   const [allUsers, setAllUsers] = useState([]);
@@ -13,7 +14,7 @@ const Allusers = () => {
 
   async function collectUsers() {
     try {
-      const data = await fetch("http://localhost:8000/admin/getAllusers", {
+      const data = await fetch(`${API_BASE}/admin/getAllusers`, {
         credentials: "include",
       });
 
@@ -46,7 +47,7 @@ const Allusers = () => {
 
       // STEP 1 — GET ALL APPOINTMENTS
       const apptRes = await fetch(
-        "http://localhost:8000/admin/getAllappointments",
+        `${API_BASE}/admin/getAllappointments`,
         { credentials: "include" }
       );
 
@@ -72,7 +73,7 @@ const Allusers = () => {
         toReject.map(async (a) => {
           try {
             await fetch(
-              `http://localhost:8000/admin/reject/${a._id}`,
+              `${API_BASE}/admin/reject/${a._id}`,
               {
                 method: "POST",
                 credentials: "include",
@@ -87,7 +88,7 @@ const Allusers = () => {
 
       // STEP 4 — DELETE THE USER
       const res = await fetch(
-        `http://localhost:8000/admin/deleteUser/${id}`,
+        `${API_BASE}/admin/deleteUser/${id}`,
         {
           method: "DELETE",
           credentials: "include",

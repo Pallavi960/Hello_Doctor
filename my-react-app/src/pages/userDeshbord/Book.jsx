@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
+import API_BASE from "../../config";
 
 const Book = () => {
   const { id } = useParams();
@@ -15,11 +16,11 @@ const Book = () => {
   const [loadingSlots, setLoadingSlots] = useState(true);
 
   function getImageUrl(imagePath) {
-    return "http://localhost:8000/" + imagePath.replace(/\\/g, "/");
+    return `${API_BASE}/` + imagePath.replace(/\\/g, "/");
   }
 
   async function fetchDoctor() {
-    const res = await fetch(`http://localhost:8000/doctor/getDoctorByid/${id}`, {
+    const res = await fetch(`${API_BASE}/doctor/getDoctorByid/${id}`, {
       credentials: "include",
     });
     const data = await res.json();
@@ -31,7 +32,7 @@ const Book = () => {
   async function fetchSlots() {
     try {
       setLoadingSlots(true);
-      const res = await fetch(`http://localhost:8000/user/getDoctorSlots/${id}`, {
+      const res = await fetch(`${API_BASE}/user/getDoctorSlots/${id}`, {
         credentials: "include",
       });
       const result = await res.json();
@@ -63,7 +64,7 @@ const Book = () => {
       age,
     };
 
-    const res = await fetch("http://localhost:8000/appointment/Book", {
+    const res = await fetch(`${API_BASE}/appointment/Book`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload),
